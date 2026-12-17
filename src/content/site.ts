@@ -22,9 +22,6 @@ export const site = {
   seoDescription:
     "Techxantra, Guwahati: software, AI, digital marketing, design, IT hardware, networking and office setup for businesses and government across Northeast India.",
 
-  /** Credit shown in the footer and carried in the page metadata. */
-  credit: "Designed & developed by Techxantra",
-
   location: {
     city: "Guwahati",
     state: "Assam",

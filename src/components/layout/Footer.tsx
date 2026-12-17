@@ -80,13 +80,9 @@ export function Footer() {
 
       <div className="gutter">
         <div className="flex flex-col gap-3 border-t border-rule py-6 text-subtle sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col gap-2">
-            <p className="label flex items-center gap-2">
-              <BrandMark small className="size-4" />© {site.name}. All rights reserved.
-            </p>
-            {/* Indented to line up with the copyright text, past the mark */}
-            <p className="label pl-6">{site.credit}</p>
-          </div>
+          <p className="label flex items-center gap-2">
+            <BrandMark small className="size-4" />© {site.name}. All rights reserved.
+          </p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <Link href="/privacy" className="label link-draw hover:text-fg">
               Privacy Policy

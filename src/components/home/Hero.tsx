@@ -138,12 +138,15 @@ export function Hero() {
           id="hero-title"
           className="font-display text-[clamp(3.1rem,min(8.6vw,13.5svh),10rem)] leading-[0.94] tracking-[-0.045em]"
         >
-          <span className="block overflow-hidden pb-[0.06em]">
+          {/* Each line is a clip for the rise-in. At this tight leading the tails of g, p, y
+              hang ~0.1em below the box, so the clip reaches 0.16em lower and the negative
+              margin gives that back: line spacing is unchanged, and no tail is cut off. */}
+          <span className="-mb-[0.1em] block overflow-hidden pb-[0.16em]">
             <span data-hero-line className="block">
               We engineer
             </span>
           </span>
-          <span className="block overflow-hidden pb-[0.06em]">
+          <span className="-mb-[0.1em] block overflow-hidden pb-[0.16em]">
             <span data-hero-line className="block">
               what&rsquo;s next <span className="text-subtle">for</span>
             </span>
