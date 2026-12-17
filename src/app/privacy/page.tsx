@@ -4,12 +4,13 @@ import { site } from "@/content/site";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/ui/Section";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: `How ${site.name} handles the information you share through this website.`,
-  alternates: { canonical: "/privacy" },
-};
+  description: `How ${site.name} handles the information you share through this website: what we collect, why, and your rights.`,
+  path: "/privacy",
+});
 
 /*
  * Plain-language privacy notice describing what this website actually does.

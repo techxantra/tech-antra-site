@@ -7,13 +7,14 @@ import { industryHref } from "@/lib/routes";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactCTA } from "@/components/home/ContactCTA";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Industries",
+export const metadata: Metadata = pageMetadata({
+  title: "Industries We Serve",
   description:
-    "Technology for government and public sector (GeM registered), education, healthcare, enterprise, banking and financial services, retail, startups, and hospitality & F&B across Northeast India and India.",
-  alternates: { canonical: "/industries" },
-};
+    "Technology for government (GeM registered), education, healthcare, enterprise, banking, retail, startups and hospitality across Northeast India and India.",
+  path: "/industries",
+});
 
 /* The overview: eight sectors as cards. Each sector's detail lives on its own page. */
 export default function IndustriesPage() {

@@ -11,13 +11,14 @@ import { DomainIcon } from "@/components/ui/DomainIcon";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { capabilityHref } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us · IT Company in Guwahati, Assam",
   description:
-    "A multidisciplinary technology partner based in Guwahati, Assam, working across Northeast India and the rest of the country.",
-  alternates: { canonical: "/about" },
-};
+    "Techxantra is a technology partner in Guwahati, Assam, bringing software, AI, design and IT infrastructure together for organisations across Northeast India.",
+  path: "/about",
+});
 
 const disciplines: { cap: CapabilityId; role: string; does: string }[] = [
   { cap: "software", role: "Software engineers", does: "Architecture, applications, integrations" },

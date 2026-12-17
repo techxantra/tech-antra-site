@@ -14,13 +14,14 @@ import { OpenOnHash } from "@/components/solutions/OpenOnHash";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { PillLink, Section, SectionHeader } from "@/components/ui/Section";
 import { capabilityHref, industryHref } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Solutions",
+export const metadata: Metadata = pageMetadata({
+  title: "Solutions: Hardware, Software, AI & Office IT",
   description:
-    "Order laptops, servers, office networks, meeting rooms, websites, apps, ERP, AI assistants, WhatsApp Business and marketing, or plan a complete solution: enterprise IT, office deployment, AI operations, public-sector and campus technology.",
-  alternates: { canonical: "/solutions" },
-};
+    "Order laptops, servers, networks, meeting rooms, websites, apps, ERP, AI assistants and WhatsApp Business, or plan a complete IT solution with Techxantra.",
+  path: "/solutions",
+});
 
 const steps = [
   { name: "Tell us what you need", detail: "Choose a service below, or describe the problem in your own words." },

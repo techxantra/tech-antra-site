@@ -13,8 +13,17 @@ export const site = {
   description:
     "Techxantra is an integrated technology solutions and engineering firm headquartered in Guwahati, Assam. We bring software, artificial intelligence, design, hardware, networks and complete workplace technology together for organisations across Northeast India and India.",
 
-  /** Production URL, used for metadata, sitemap and social cards. */
-  url: "https://www.example.com",
+  /** Production URL, used for metadata, sitemap and social cards. The bare domain redirects here. */
+  url: "https://www.techxantra.com",
+
+  /** Search-result title for the home page: what people type, then where. About 60 characters at most. */
+  seoTitle: "Techxantra · IT, Software & AI Solutions in Guwahati, Assam",
+  /** Search-result and share description for the home page: about 155 characters, so Google shows it whole. */
+  seoDescription:
+    "Techxantra, Guwahati: software, AI, digital marketing, design, IT hardware, networking and office setup for businesses and government across Northeast India.",
+
+  /** Credit shown in the footer and carried in the page metadata. */
+  credit: "Designed & developed by Techxantra",
 
   location: {
     city: "Guwahati",

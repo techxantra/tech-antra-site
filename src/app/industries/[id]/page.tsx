@@ -14,6 +14,8 @@ import { Topography } from "@/components/wave/Topography";
 import { MaskReveal } from "@/components/ui/MaskReveal";
 import { Reveal } from "@/components/ui/Reveal";
 import { PillLink } from "@/components/ui/Section";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
 
 export function generateStaticParams() {
@@ -24,11 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/industries/[id]">
   const { id } = await params;
   const ind = industries.find((i) => i.id === id);
   if (!ind) return {};
-  return {
+  return pageMetadata({
     title: `Technology for ${ind.name}`,
     description: `${ind.context} What Techxantra delivers for ${ind.short.toLowerCase()} across Northeast India and India.`,
-    alternates: { canonical: industryHref(ind.id) },
-  };
+    path: industryHref(ind.id),
+  });
 }
 
 export default async function IndustryPage({ params }: PageProps<"/industries/[id]">) {
@@ -42,6 +44,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[i
 
   return (
     <PageShell>
+      <JsonLd data={breadcrumbs([{ name: "Industries", path: "/industries" }, { name: ind.name, path: industryHref(ind.id) }])} />
       <section aria-labelledby="industry-title" className="bg-canvas pt-28 pb-24 text-fg lg:pt-36 lg:pb-32">
         <div className="gutter">
           <BackLink href="/industries">All industries</BackLink>

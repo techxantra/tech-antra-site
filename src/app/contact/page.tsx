@@ -8,13 +8,14 @@ import { Fact } from "@/components/ui/primitives";
 import { PhoneReveal, WhatsAppLink } from "@/components/ui/ProtectedPhone";
 import { LocalClock } from "@/components/ui/LocalClock";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us · Project Enquiries & Quotes",
   description:
-    "Project enquiries, enterprise IT requirements, hardware procurement, AI and software consultations, office setup and general enquiries.",
-  alternates: { canonical: "/contact" },
-};
+    "Contact Techxantra in Guwahati, Assam for software, AI, website, IT hardware, networking and office setup enquiries. Email, call or WhatsApp us, Mon–Sat.",
+  path: "/contact",
+});
 
 const channels = [
   { icon: Phone, label: "Call", value: <PhoneReveal className="text-lg" /> },

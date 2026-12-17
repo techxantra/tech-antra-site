@@ -8,6 +8,8 @@ import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { motionInitScript } from "@/lib/motion-init";
 import { site } from "@/content/site";
 import { capabilities } from "@/content/capabilities";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absoluteUrl, orgId, websiteId } from "@/lib/seo";
 import "./globals.css";
 
 /* Inter Tight carries everything, from oversized headlines to labels.
@@ -28,28 +30,43 @@ const instrument = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · ${site.tagline}`,
+    default: site.seoTitle,
     template: `%s · ${site.name}`,
   },
-  description: site.description,
+  description: site.seoDescription,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "technology",
   keywords: [
     "Techxantra",
-    "IT company Guwahati",
-    "software development Assam",
+    "IT company in Guwahati",
+    "IT solutions Assam",
+    "software development company Guwahati",
+    "website development Guwahati",
     "AI solutions Northeast India",
-    "hardware procurement Guwahati",
+    "digital marketing Guwahati",
+    "WhatsApp Business API Assam",
+    "IT hardware procurement Guwahati",
+    "GeM registered IT vendor Assam",
     "networking and structured cabling",
     "office IT setup",
-    "hospitality technology",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
     type: "website",
     siteName: site.name,
     locale: "en_IN",
-    title: `${site.name} · ${site.tagline}`,
-    description: site.description,
+    title: site.seoTitle,
+    description: site.seoDescription,
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", title: site.seoTitle, description: site.seoDescription },
+  other: { designer: site.name },
 };
 
 export const viewport: Viewport = {
@@ -58,21 +75,56 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+/* Who we are, for search engines: the organisation and its website, linked by id
+   so page-level data (services, breadcrumbs) can point back to them. */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  slogan: site.tagline,
-  url: site.url,
-  description: site.description,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.location.city,
-    addressRegion: site.location.state,
-    addressCountry: "IN",
-  },
-  areaServed: "IN",
-  knowsAbout: capabilities.map((c) => c.title),
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": orgId,
+      name: site.name,
+      url: site.url,
+      logo: { "@type": "ImageObject", url: absoluteUrl("/app-icon/512"), width: 512, height: 512 },
+      image: absoluteUrl("/opengraph-image"),
+      slogan: site.tagline,
+      description: site.description,
+      email: site.contact.email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.location.city,
+        addressRegion: site.location.state,
+        addressCountry: "IN",
+      },
+      location: {
+        "@type": "Place",
+        address: { "@type": "PostalAddress", addressLocality: site.location.city, addressRegion: site.location.state, addressCountry: "IN" },
+        geo: { "@type": "GeoCoordinates", latitude: site.location.lat, longitude: site.location.lng },
+      },
+      areaServed: [
+        ...[...site.serviceArea.northeast, ...site.serviceArea.beyond].map((name) => ({ "@type": "Place", name })),
+        { "@type": "Country", name: "India" },
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: site.contact.email,
+        areaServed: "IN",
+        url: absoluteUrl("/contact"),
+      },
+      knowsAbout: capabilities.map((c) => c.title),
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: site.name,
+      url: site.url,
+      description: site.seoDescription,
+      inLanguage: "en-IN",
+      publisher: { "@id": orgId },
+      creator: { "@id": orgId },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -85,7 +137,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Marks JS as available before first paint, so reveal states never flash. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" + motionInitScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={jsonLd} />
       </head>
       <body>
         <a

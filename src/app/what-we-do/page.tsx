@@ -9,13 +9,14 @@ import { PageHero } from "@/components/layout/PageHero";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { NeedsIndex } from "@/components/home/NeedsIndex";
 import { DomainIcon } from "@/components/ui/DomainIcon";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "What we do",
+export const metadata: Metadata = pageMetadata({
+  title: "Services: Software, AI, Marketing, Design & IT",
   description:
-    "Software & digital systems, AI & automation, digital marketing, WhatsApp Business, design, hardware & IT infrastructure, and office solutions & procurement: seven service areas from one technology partner in Guwahati, Assam.",
-  alternates: { canonical: "/what-we-do" },
-};
+    "Seven service areas from one Guwahati partner: software, AI & automation, digital marketing, WhatsApp Business, design, IT infrastructure and office setup.",
+  path: "/what-we-do",
+});
 
 /* The overview: seven service areas, one line each. The depth lives on each area's own page. */
 export default function WhatWeDoPage() {
