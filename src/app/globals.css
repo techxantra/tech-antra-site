@@ -1,26 +1,600 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────────────────────────────────────────────────────────────────────
+   TECHXANTRA — DESIGN SYSTEM
+   Quiet and editorial. A warm off-white canvas, near-black type and hairline
+   rules; headlines set large in a regular-weight grotesk, with one word in
+   italic serif as the creative accent. Blue is used sparingly, as a signal.
+   Sections marked data-theme="dark" invert the palette for contrast bands.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Kept registered so older width/weight tweens stay harmless. */
+@property --wdth {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 100;
+}
+@property --wght {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 400;
+}
+@property --mx {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -999px;
+}
+@property --my {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -999px;
+}
+
+@theme {
+  --color-canvas: #f5f5f2; /* page background */
+  --color-surface: #ecece7; /* alternate band */
+  --color-surface-2: #e3e3dd;
+  --color-fg: #111214; /* type */
+  --color-mute: #4d5158; /* body copy (AA on every light band) */
+  --color-subtle: #60646c; /* labels & metadata (AA on every light band) */
+  --color-rule: rgb(17 18 20 / 0.13); /* hairlines */
+  --color-accent: #2b5cff; /* signal blue — strokes, dots, small marks */
+  --color-accent-fill: #2350e6; /* blue for fills behind light text */
+  --color-accent-soft: #1f4fe0; /* blue for small text (AA on canvas) */
+
+  --text-mega: clamp(3.5rem, 11.5vw, 12.5rem);
+  --text-mega--line-height: 0.92;
+  --text-display: clamp(3rem, 8.2vw, 8.75rem);
+  --text-display--line-height: 0.95;
+  --text-h1: clamp(2.5rem, 5.6vw, 6rem);
+  --text-h1--line-height: 1;
+  --text-h2: clamp(2rem, 3.9vw, 4rem);
+  --text-h2--line-height: 1.04;
+  --text-h3: clamp(1.4rem, 2vw, 1.9rem);
+  --text-h3--line-height: 1.15;
+  --text-lead: clamp(1.125rem, 1.35vw, 1.3rem);
+  --text-lead--line-height: 1.55;
+  --text-label: 0.72rem;
+  --text-label--line-height: 1.4;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-mech: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 30rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-tight), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-tight), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-tight), "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Contrast bands: the same tokens, inverted. */
+[data-theme="dark"] {
+  --color-canvas: #0f1012;
+  --color-surface: #17181b;
+  --color-surface-2: #1f2024;
+  --color-fg: #f3f3ef;
+  --color-mute: #a4a7ae;
+  --color-subtle: #8d9097;
+  --color-rule: rgb(255 255 255 / 0.14);
+  --color-accent-soft: #8fb0ff;
+  color-scheme: dark;
+  color: var(--color-fg);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--color-fg);
+    color: var(--color-canvas);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-fill);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* On dark bands and over the hero film, blue rings disappear: use the type colour. */
+  [data-theme="dark"] :focus-visible {
+    outline-color: var(--color-fg);
+  }
+  ::placeholder {
+    color: var(--color-subtle);
+    opacity: 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Utilities ────────────────────────────────────────────────────────────── */
+
+/* Display type: large, regular weight, tightly tracked. */
+@utility vf {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+/* The accent word: italic serif inside a grotesk headline. */
+@utility outline-type {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+@utility serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Former atmospheric light: the minimal system has none. */
+@utility glow {
+  background: none;
+}
+
+/* Soft pointer-following wash on hover (positions set by SpotlightTracker). */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-expo);
+    background: radial-gradient(
+      480px circle at var(--mx) var(--my),
+      color-mix(in oklab, var(--color-fg) 5%, transparent),
+      transparent 70%
+    );
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Small labels: uppercase, widely tracked. */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility gutter {
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Faint grid, used sparingly. Colour comes from --grid-c. */
+@utility bg-drafting {
+  background-image:
+    linear-gradient(to right, var(--grid-c, rgb(0 0 0 / 0.04)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-c, rgb(0 0 0 / 0.04)) 1px, transparent 1px);
+  background-size: var(--grid-s, 56px) var(--grid-s, 56px);
+}
+
+/* Formerly a measuring tape; now a single hairline. */
+@utility ruler {
+  height: 1px;
+  background: currentColor;
+}
+
+@utility hairline {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+/* Underline that draws from the left. */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-expo);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Underline that is present, and retracts then redraws on hover. */
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 0.15em;
+  &:hover,
+  &:focus-visible {
+    animation: line-redraw 0.9s var(--ease-expo);
+  }
+}
+@keyframes line-redraw {
+  0% {
+    background-size: 100% 1px;
+    background-position: 100% 100%;
+  }
+  45% {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+  46% {
+    background-size: 0% 1px;
+    background-position: 0 100%;
+  }
+  100% {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+}
+
+/* Site-wide "pause motion" (WCAG 2.2.2): stops tickers and other CSS loops.
+   Set by the MotionToggle; video and timers listen for the same flag. */
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Lenis smooth scrolling (required base styles). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Disclosures open and close smoothly where supported; instantly elsewhere. */
+:root {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.6s var(--ease-expo),
+    content-visibility 0.6s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+
+/* Infinite horizontal ticker. Content must be rendered twice inside. */
+@utility marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-d, 40s) linear infinite;
+}
+
+/* ── Reveal choreography ──────────────────────────────────────────────────
+   Elements marked [data-reveal] are hidden only when JS is running and motion
+   is allowed. GSAP reveals them; a CSS fallback guarantees they appear even if
+   scripts fail after the class was set.                                   */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    visibility: hidden;
+    animation: reveal-failsafe 0s linear 3s forwards;
+  }
+}
+@keyframes reveal-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Touch: no grey flash on tap; pills and chips press in slightly, like app buttons. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (hover: none) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :is(a, button, label > span)[class*="rounded-full"] {
+    transition-property: color, background-color, border-color, scale;
+    transition-duration: 0.2s;
+  }
+  :is(a, button)[class*="rounded-full"]:active,
+  label:active > span[class*="rounded-full"] {
+    scale: 0.96;
+  }
+}
+
+/* Logotype lock: the point appears, then the brackets slide in and lock onto it. */
+[data-lock] .lx-l,
+[data-lock] .lx-r,
+[data-lock] .lx-dot,
+[data-lock] .lx-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.lx-ring {
+  opacity: 0;
+}
+[data-lock="open"] .lx-l {
+  translate: -60px 0;
+  opacity: 0;
+}
+[data-lock="open"] .lx-r {
+  translate: 60px 0;
+  opacity: 0;
+}
+[data-lock="open"] .lx-dot {
+  scale: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-lock="locked"] .lx-dot {
+    transition: scale 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  [data-lock="locked"] .lx-l,
+  [data-lock="locked"] .lx-r {
+    transition:
+      translate 1.1s cubic-bezier(0.34, 1.4, 0.64, 1) 0.35s,
+      opacity 0.5s ease 0.35s;
+  }
+  [data-lock="locked"] .lx-ring {
+    animation: lx-pulse 1.4s var(--ease-expo) 1.25s both;
+  }
+}
+html[data-motion="paused"] [data-lock] .lx-ring {
+  animation: none;
+}
+@keyframes lx-pulse {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3.2;
+  }
+}
+
+/* Solution drawings assemble part by part when their panel opens. */
+@media (prefers-reduced-motion: no-preference) {
+  details[open] .kit-item {
+    animation: kit-in 0.7s var(--ease-expo) both;
+    animation-delay: calc(var(--i) * 110ms + 150ms);
+  }
+  details[open] .kit-pin > g {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kit-pin 0.5s var(--ease-expo) both;
+    animation-delay: calc(var(--i) * 110ms + 380ms);
+  }
+}
+html[data-motion="paused"] .kit-item,
+html[data-motion="paused"] .kit-pin > g {
+  animation: none !important;
+}
+@keyframes kit-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes kit-pin {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+/* Reveal masks clip each headline line. Headlines are set tight (line-height
+   below 1), so pad the mask to take in descenders (g, y, p) and the overhang
+   of italic serif letters, and pull the padding back out so spacing stays the same. */
+.rv-line-mask {
+  padding: 0.04em 0.12em 0.24em 0.04em;
+  margin: -0.04em -0.12em -0.24em -0.04em;
+}
+
+/* Long-running decorative animations pause while off screen. */
+[data-play="false"] *,
+[data-play="false"] {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Page transitions (React <ViewTransition>) ─────────────────────────────── */
+
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-out) {
+  animation: 260ms var(--ease-mech) both page-out;
+}
+::view-transition-new(.page-in) {
+  animation: 700ms var(--ease-expo) 160ms both page-in;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-2.5vh);
+    filter: blur(4px);
+  }
+}
+@keyframes page-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(6vh);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ── Keyframes used by technical drawings ─────────────────────────────────── */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes blink {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0.15;
+  }
+}
+@keyframes pulse-ring {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes sweep {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Footer wordmark: rises letter-height from below as the footer scrolls in. */
+.footer-sweep {
+  display: inline-block;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-sweep {
+      animation: footer-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes footer-rise {
+  from {
+    transform: translateY(35%);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* MaskReveal pre-hide: clipped until GSAP takes over; a failsafe opens it if scripts stall. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-mask="pending"] {
+    clip-path: inset(100% 0 0 0);
+    animation: mask-failsafe 0s linear 3s forwards;
+  }
+}
+@keyframes mask-failsafe {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes wdth-sweep {
+  from {
+    --wdth: 62;
+  }
+  to {
+    --wdth: 125;
+  }
 }
